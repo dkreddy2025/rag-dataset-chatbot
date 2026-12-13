@@ -1,4 +1,4 @@
-﻿# CampusRAG — Dataset-Grounded Chatbot
+﻿# RAG-Based Dataset Chatbot
 
 A Retrieval-Augmented Generation (RAG) chatbot built with **Python, Pandas, Sentence Transformers, FAISS, Groq API, and Streamlit**. Answers user queries strictly from a supplied CSV or JSON dataset and refuses out-of-scope questions to prevent hallucinations.
 
