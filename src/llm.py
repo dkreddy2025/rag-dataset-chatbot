@@ -34,13 +34,15 @@ class GroqLLMGenerator:
         context_str = "\n".join(context_blocks)
 
         # Guardrail 2: Strict system prompt prohibiting outside knowledge
+        
         system_prompt = (
-            "You are a strict dataset-grounded assistant. "
-            "Answer the user's question using ONLY the provided Context "
-            "below. Do NOT use outside or general knowledge. Do NOT assume or "
-            "invent missing facts. "
-            "If the answer cannot be found in the Context, reply strictly "
-            f'with: "{FALLBACK_RESPONSE}"'
+            "Answer using only the retrieved context. "
+            "If the context does not contain the answer, say: "
+            f'"{FALLBACK_RESPONSE}" '
+            "Do not invent facts. "
+            "If the question is about a specific group (such as international "
+            "students) that the context does not mention, treat the answer as "
+            "not found."
         )
 
         user_prompt = f"Context:\n{context_str}\n\nQuestion: {query}\nAnswer:"
